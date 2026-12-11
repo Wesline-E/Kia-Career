@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kia&#39;s career dashboard</title>
+<meta name="claude:search" content="A personal career dashboard for a job seeker, with a career snapshot, career path cards, a filterable job board with save buttons, status tracking and notes, an application tracker with CSV export, a toolkit of resume and cover letter downloads, and a seven-day checklist. It looks like a playful retro editorial site in cream, raspberry, pink, powder blue, butter yellow and sage, with animated cartoon stickers. Also known as a job search tracker or career planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Pinyon+Script&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F0E8;--r:#831B4D;--rd:#5e1036;--p:#E8B4C5;--b:#A8C8DF;--y:#F5DD8C;--s:#BCD0B6;--w:#fffaf4;--serif:"Fraunces",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--hand:"Caveat","Bradley Hand",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--r);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .1 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(34px,5vw,52px)}h2 em{font-family:var(--script);font-style:normal;font-weight:400;font-size:1.3em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:62ch;margin:.7em 0 0;font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.55em 1.2em;border-radius:999px;border:2.5px solid var(--r);background:var(--w);font-weight:600;cursor:pointer;text-decoration:none;color:var(--r);box-shadow:3px 3px 0 var(--r);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--r)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--r)}
+.btn.solid{background:var(--r);color:var(--bg)}
+.stk{overflow:visible;display:block}.stk .ol{stroke:#fff;stroke-width:12;stroke-linejoin:round;stroke-linecap:round}.stk .ln{stroke:var(--r);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.stk .face{fill:none;stroke:var(--r);stroke-width:3.5;stroke-linecap:round}.stk .eye{fill:var(--r);transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.stk g,.stk path,.stk ellipse,.stk circle{transform-box:fill-box;transform-origin:center}
+.react{cursor:pointer;transition:transform .25s}.react:hover,.react.pop{transform:scale(1.08) rotate(-4deg)}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes wig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}@keyframes wave{50%{transform:rotate(-28deg)}}@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-12px);opacity:0}}@keyframes beat{30%{transform:scale(1.25)}60%{transform:scale(.95)}}@keyframes rise{from{transform:translateY(18px);opacity:.4}to{transform:none;opacity:1}}
+.in{animation:rise .7s ease-out both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(247,240,232,.94);border-bottom:2px solid var(--r);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+.logo{font-family:var(--script);font-size:32px;text-decoration:none;color:var(--r);line-height:1;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--r);font-weight:600;font-size:15px}
+.links a:hover{background:var(--p)}
+</style>
+<nav aria-label="Dashboard sections"><div class="wrap">
+<a class="logo" href="#top">Kia</a>
+<div class="links">
+<a href="#snapshot">Snapshot</a><a href="#paths">Paths</a><a href="#jobs">Job board</a><a href="#tracker">Tracker</a><a href="#toolkit">Toolkit</a><a href="#plan">Game plan</a><a href="#note">Note</a>
+</div></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7.4vw,96px);font-weight:900;letter-spacing:-.02em}
+.hero h1 em{display:block;font-family:var(--script);font-weight:400;font-style:normal;font-size:1.32em;line-height:.95;margin:.08em 0 .02em -.04em}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:22px 0 28px}
+.cta{font-size:18px;padding:.75em 1.5em;animation:wig 3.6s ease-in-out infinite}
+.collage{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.blob{position:absolute;inset:4%;background:var(--p);border-radius:46% 54% 41% 59%/52% 40% 60% 48%}
+.blob2{position:absolute;width:44%;height:40%;right:0;bottom:2%;background:var(--y);border-radius:58% 42% 60% 40%/45% 55% 45% 55%}
+.blob3{position:absolute;width:34%;height:30%;left:0;top:2%;background:var(--b);border-radius:50% 50% 40% 60%/60% 40% 60% 40%}
+.collage .stk{position:absolute}
+.c-cup{width:34%;left:8%;top:14%}.c-lap{width:42%;right:6%;top:6%}.c-flw{width:34%;left:30%;bottom:6%}.c-dol{width:26%;right:4%;bottom:14%}.c-spk{width:10%}
+.hello{position:absolute;left:2%;bottom:16%;background:var(--y);border:4px solid #fff;box-shadow:4px 5px 0 rgba(131,27,77,.25);border-radius:999px;padding:12px 18px;font-family:var(--serif);font-weight:900;font-size:clamp(15px,2vw,21px);transform:rotate(-9deg);white-space:nowrap}
+.hello span{font-family:var(--script);font-weight:400;font-size:1.25em}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.collage{max-width:440px;margin:0 auto}}
+</style>
+<header class="band" id="top" style="padding-top:clamp(28px,5vw,64px)">
+<div class="hero">
+<div>
+<h1>Kia, your <em>next chapter</em> looks good on you.</h1>
+<p>You already have the experience. Now it’s time to find the opportunities that recognize your value.</p>
+<a class="btn solid cta" href="#jobs">Let’s find your next opportunity <span aria-hidden="true">→</span></a>
+</div>
+<div class="collage" aria-label="Sticker collage: coffee cup, laptop, flower in sunglasses and a dollar sign">
+<div class="blob"></div><div class="blob2"></div><div class="blob3"></div>
+
+<svg class="stk c-cup react" viewBox="0 0 140 150" role="img" aria-label="Smiling coffee cup with steam">
+<defs><path id="cupB" d="M30 56h76l-8 66a12 12 0 0 1-12 10H50a12 12 0 0 1-12-10z" fill="#A8C8DF"/><path id="cupH" d="M100 70h8a15 15 0 0 1 0 30h-12" fill="none"/></defs>
+<ellipse cx="68" cy="142" rx="38" ry="5" fill="#831B4D" opacity=".15"/>
+<g fill="none" stroke="#831B4D" stroke-width="4" stroke-linecap="round"><path style="animation:steam 2.6s infinite" d="M52 44c-7-9 7-13 0-24"/><path style="animation:steam 2.6s .8s infinite" d="M68 42c-7-9 7-13 0-24"/><path style="animation:steam 2.6s 1.6s infinite" d="M84 44c-7-9 7-13 0-24"/></g>
+<g style="animation:bob 3s ease-in-out infinite">
+<use href="#cupH" class="ol"/><use href="#cupB" class="ol"/><use href="#cupH" class="ln"/><use href="#cupB" class="ln"/>
+<rect x="30" y="56" width="76" height="9" fill="#E8B4C5"/>
+<ellipse class="eye" cx="56" cy="88" rx="4" ry="5.5"/><ellipse class="eye" cx="80" cy="88" rx="4" ry="5.5"/>
+<circle cx="47" cy="99" r="5" fill="#E8B4C5"/><circle cx="89" cy="99" r="5" fill="#E8B4C5"/><path class="face" d="M60 100q8 8 16 0"/></g>
+</svg>
+
+<svg class="stk c-lap react" viewBox="0 0 170 150" role="img" aria-label="Dancing laptop">
+<defs><rect id="lapS" x="35" y="18" width="100" height="72" rx="10" fill="#F5DD8C"/><path id="lapK" d="M22 96h126l10 20H12z" fill="#BCD0B6"/></defs>
+<ellipse cx="85" cy="138" rx="58" ry="6" fill="#831B4D" opacity=".15"/>
+<g style="animation:wig 1.8s ease-in-out infinite">
+<path d="M14 110l-12 14M156 110l12 14" stroke="#831B4D" stroke-width="5" stroke-linecap="round" style="animation:wave 1.8s infinite"/>
+<use href="#lapS" class="ol"/><use href="#lapK" class="ol"/><use href="#lapS" class="ln"/><use href="#lapK" class="ln"/>
+<rect x="45" y="27" width="80" height="54" rx="6" fill="#fffaf4"/>
+<ellipse class="eye" cx="72" cy="48" rx="4.5" ry="6"/><ellipse class="eye" cx="98" cy="48" rx="4.5" ry="6"/>
+<circle cx="62" cy="60" r="5" fill="#E8B4C5"/><circle cx="108" cy="60" r="5" fill="#E8B4C5"/><path class="face" d="M76 60q9 10 18 0"/>
+<path d="M60 104h50" stroke="#831B4D" stroke-width="3" stroke-linecap="round"/></g>
+</svg>
+
+<svg class="stk c-flw react" viewBox="0 0 150 170" role="img" aria-label="Celebrating flower wearing sunglasses">
+<defs><g id="petals" fill="#F5DD8C"><circle cx="75" cy="40" r="20"/><circle cx="110" cy="62" r="20"/><circle cx="100" cy="100" r="20"/><circle cx="50" cy="100" r="20"/><circle cx="40" cy="62" r="20"/></g></defs>
+<ellipse cx="75" cy="162" rx="34" ry="5" fill="#831B4D" opacity=".15"/>
+<path d="M75 110v48" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M75 110v48" stroke="#7d9a74" stroke-width="6" stroke-linecap="round"/>
+<path d="M75 140q-22-2-26-18q20 0 26 18z" fill="#BCD0B6" stroke="#831B4D" stroke-width="2.5"/>
+<g style="animation:wig 2.4s ease-in-out infinite">
+<use href="#petals" class="ol"/><use href="#petals" class="ln"/>
+<circle cx="75" cy="72" r="26" fill="#E8B4C5" stroke="#831B4D" stroke-width="3"/>
+<path d="M52 66h46" stroke="#2b0a18" stroke-width="4"/><rect x="53" y="64" width="18" height="12" rx="5" fill="#2b0a18"/><rect x="79" y="64" width="18" height="12" rx="5" fill="#2b0a18"/>
+<path d="M57 67l5-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<path class="face" d="M66 84q9 9 18 0"/></g>
+</svg>
+
+<svg class="stk c-dol react" viewBox="0 0 120 150" role="img" aria-label="Cheerful dollar sign with arms and legs">
+<ellipse cx="60" cy="144" rx="30" ry="5" fill="#831B4D" opacity=".15"/>
+<g style="animation:bob 2.2s ease-in-out infinite">
+<path d="M40 118l-6 20h-8M80 118l6 20h8" fill="none" stroke="#831B4D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 74l-18-12" stroke="#831B4D" stroke-width="5" stroke-linecap="round" style="animation:wave 1.4s ease-in-out infinite;transform-origin:28px 74px;transform-box:view-box"/>
+<path d="M92 74l18 14" stroke="#831B4D" stroke-width="5" stroke-linecap="round"/>
+<text x="60" y="122" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="120" fill="#BCD0B6" stroke="#fff" stroke-width="12" paint-order="stroke" stroke-linejoin="round">$</text>
+<text x="60" y="122" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="120" fill="none" stroke="#831B4D" stroke-width="2.5">$</text>
+<ellipse class="eye" cx="50" cy="62" rx="3.5" ry="5"/><ellipse class="eye" cx="70" cy="62" rx="3.5" ry="5"/><path class="face" d="M53 74q7 6 14 0"/></g>
+</svg>
+
+<svg class="stk c-spk" style="left:52%;top:42%;animation:float 4s ease-in-out infinite" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0l5 15 15 5-15 5-5 15-5-15L0 20l15-5z" fill="#fff"/></svg>
+<svg class="stk c-spk" style="left:6%;top:56%;width:8%;animation:float 5s 1s ease-in-out infinite" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C-6 18 6 0 20 12 34 0 46 18 20 36z" fill="#831B4D" stroke="#fff" stroke-width="4"/></svg>
+<svg class="stk c-spk" style="right:2%;top:46%;width:7%;animation:float 4.5s .5s ease-in-out infinite" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 12 13 1-10 9 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#F5DD8C" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="hello">Hello, <span>$60K+</span> era!</div>
+</div>
+</div>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.stat{border-radius:28px;padding:24px;border:3px solid #fff;box-shadow:5px 6px 0 rgba(131,27,77,.18)}
+.stat b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(44px,6vw,72px);line-height:1}
+.stat span{display:block;font-weight:600;margin-top:6px}.stat small{display:block;font-size:14px;margin-top:6px;opacity:.85}
+.stat:nth-child(6n+1){background:var(--p)}.stat:nth-child(6n+2){background:var(--b)}.stat:nth-child(6n+3){background:var(--y)}.stat:nth-child(6n+4){background:var(--s)}.stat:nth-child(6n+5){background:var(--w)}.stat:nth-child(6n){background:var(--r);color:var(--bg)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="snapshot" style="background:var(--w);border-block:2px solid var(--r)"><div class="wrap">
+<h2>Your career, <em>by the numbers</em></h2>
+<p class="lede">Every figure here comes from your resume. This is the evidence that you already work at the level of the roles you’re targeting.</p>
+<div class="stats">
+<div class="stat"><b>500+</b><span>Tenants supported</span><small>Across 10–12 portfolios on Brennan’s Midwest team</small></div>
+<div class="stat"><b>100+</b><span>Commercial properties</span><small>Across three states at Brennan Investment Group</small></div>
+<div class="stat"><b>~100</b><span>Installations coordinated weekly</span><small>And 40+ on peak days at Tuff Shed</small></div>
+<div class="stat"><b>5</b><span>States coordinated</span><small>Illinois, Indiana, Iowa, Michigan and Wisconsin</small></div>
+<div class="stat"><b>4</b><span>Team members trained</span><small>New scheduling coordinators you onboarded and mentored</small></div>
+<div class="stat"><b>$60K+</b><span>Target salary</span><small>The goal. Advertised pay in your lane often reaches it.</small></div>
+</div></div></section>
+
+<style>
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:32px}
+.path{background:var(--w);border:2.5px solid var(--r);border-radius:28px;padding:0;overflow:hidden}
+.path summary{list-style:none;cursor:pointer;padding:22px;min-height:44px}.path summary::-webkit-details-marker{display:none}
+.path .ico{width:64px;height:64px;margin-bottom:10px}
+.path h3{font-size:24px}.path summary p{margin:.4em 0 0;font-size:15px}
+.path .more{padding:0 22px 22px;font-size:15px}.path .more h4{margin:14px 0 4px;font-size:14px;font-weight:700}
+.path .more ul{margin:0;padding-left:1.1em}
+.path summary .tog{display:inline-block;margin-top:10px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.path[open] summary .tog::after{content:" (close)"}
+.path:nth-child(1) summary{background:var(--p)}.path:nth-child(2) summary{background:var(--b)}.path:nth-child(3) summary{background:var(--y)}.path:nth-child(4) summary{background:var(--s)}.path:nth-child(5) summary{background:var(--p)}
+</style>
+<section class="band" id="paths"><div class="wrap">
+<h2>Your career <em>possibilities</em></h2>
+<p class="lede">Five directions your experience already supports. Commercial real estate and lease administration are your strongest paths to $60K+. Tap a card to see why.</p>
+<div class="paths" id="pathList"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:28px 0 8px;padding:18px;background:var(--w);border:2.5px solid var(--r);border-radius:24px}
+.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 150px}
+select,input[type=date]{min-height:44px;font-size:16px;border:2px solid var(--r);border-radius:14px;background:#fff;padding:6px 10px}
+.chk{flex-direction:row;align-items:center;gap:8px;min-height:44px;flex:0 1 auto}.chk input{width:22px;height:22px;accent-color:var(--r)}
+.count{font-size:15px;margin:10px 0 0}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:16px}
+.job{background:#fffaf4;border:2.5px solid var(--r);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:5px 6px 0 rgba(131,27,77,.15)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--s)}
+.pill.hp{background:var(--r);color:var(--bg)}.pill.sm{background:var(--b)}.pill.st{background:var(--y)}
+.job .co{font-weight:600;font-size:15px}.job h3{font-size:25px}
+.pay{background:var(--bg);border-radius:16px;padding:10px 12px}.pay b{font-family:var(--serif);font-size:24px;font-weight:900;display:block;line-height:1.15}.pay small{font-size:13px}
+.job p{margin:0;font-size:15px}.job .gap{font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.save[aria-pressed=true]{background:var(--p)}
+.job textarea{width:100%;min-height:70px;font-size:16px;border:2px solid var(--r);border-radius:14px;padding:8px 10px;background:#fff;resize:vertical}
+.job label{font-size:14px;font-weight:600}
+.disc{font-size:14px;margin-top:18px;opacity:.9}
+.empty{padding:28px;border:2.5px dashed var(--r);border-radius:24px;text-align:center}
+</style>
+<section class="band" id="jobs" style="background:var(--b);border-block:2px solid var(--r)"><div class="wrap">
+<h2>Your personalized <em>job board</em></h2>
+<p class="lede">Ten real openings from your career package. Save the ones you like, update the status as you go and keep notes. Your progress stays in this browser.</p>
+<div class="filters" role="group" aria-label="Filter jobs">
+<label class="f" for="fPay">Advertised salary<select id="fPay"><option value="">Any</option><option value="reach">Range reaches $60K+</option><option value="start">Starts at $60K+</option><option value="none">Pay not published</option></select></label>
+<label class="f" for="fCat">Career category<select id="fCat"><option value="">All categories</option></select></label>
+<label class="f" for="fArr">Work arrangement<select id="fArr"><option value="">Any</option><option>On-site</option><option>Hybrid</option><option>Remote</option><option>Unconfirmed</option></select></label>
+<label class="f" for="fSt">Application status<select id="fSt"><option value="">Any status</option></select></label>
+<label class="f chk" for="fSaved"><input type="checkbox" id="fSaved"> Saved only</label>
+<button class="btn" id="fReset" type="button">Reset</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="jobs" id="jobList"></div>
+<p class="disc">Salaries shown are advertised ranges from each listing, not guaranteed pay; the final offer depends on the employer. Listings can close or change at any time, so confirm requirements and that the role is still open on the original posting before applying. Some links open a job-board search where the listing appeared; search the company name and title there.</p>
+</div></section>
+
+<style>
+.prog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:center;margin-top:28px}
+.big{font-family:var(--serif);font-weight:900;font-size:clamp(56px,8vw,96px);line-height:.9}
+.bar{height:26px;border:2.5px solid var(--r);border-radius:999px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--r);border-radius:999px;transition:width .5s}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.col{border-radius:24px;padding:14px;border:2.5px solid var(--r);min-height:160px}
+.col h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}.col h3 span{font-family:"Instrument Sans",sans-serif;font-size:15px;background:#fff;border-radius:999px;padding:0 9px;align-self:center}
+.col:nth-child(1){background:var(--w)}.col:nth-child(2){background:var(--p)}.col:nth-child(3){background:var(--y)}.col:nth-child(4){background:var(--s)}.col:nth-child(5){background:#eadfd6}
+.tk{background:#fff;border-radius:16px;padding:10px;margin-top:10px;font-size:14px}
+.tk b{display:block;font-size:15px}.tk label{display:block;margin-top:6px;font-weight:600;font-size:13px}.tk input,.tk select{width:100%;margin-top:3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+</style>
+<section class="band" id="tracker"><div class="wrap">
+<h2>Application <em>tracker</em></h2>
+<p class="lede">Change a job’s status here or on its card. Add a follow-up date for each application; seven to ten days after applying is a good rhythm.</p>
+<div class="prog"><div class="big" id="sentN">0</div><div><p style="margin:0 0 8px;font-weight:600" id="sentTxt">applications sent out of 10 jobs</p><div class="bar" role="progressbar" aria-label="Applications sent" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="bar"><i></i></div></div></div>
+<div class="board" id="board"></div>
+<div class="tools"><button class="btn solid" type="button" id="csvDl">Export tracker as CSV</button><button class="btn" type="button" id="csvCp">Copy CSV</button></div>
+</div></section>
+
+<style>
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:32px}
+.card{background:#fffaf4;border:2.5px solid var(--r);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:26px}.card p,.card li{font-size:15px;margin:0}.card ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.card .stk{width:72px;height:72px;margin-bottom:-4px}
+.card .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--y);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:600}
+.letter{font-size:14px;background:#fff;border:2px dashed var(--p);border-radius:16px;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap}
+.tag{font-size:13px;font-weight:700;background:var(--s);border-radius:999px;padding:3px 10px;align-self:flex-start}
+</style>
+<section class="band" id="toolkit" style="background:var(--y);border-block:2px solid var(--r)"><div class="wrap">
+<h2>Your career <em>toolkit</em></h2>
+<p class="lede">Everything you need to apply with confidence, in one place.</p>
+<div class="kit">
+
+<article class="card">
+<svg class="stk react" viewBox="0 0 140 130" role="img" aria-label="Smiling briefcase"><defs><rect id="bcB" x="14" y="40" width="112" height="76" rx="14" fill="#E8B4C5"/><path id="bcH" d="M50 40V28a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v12" fill="none"/></defs><g style="animation:bob 3.2s ease-in-out infinite"><use href="#bcH" class="ol"/><use href="#bcB" class="ol"/><use href="#bcH" class="ln"/><use href="#bcB" class="ln"/><path d="M14 66h112" stroke="#831B4D" stroke-width="3"/><ellipse class="eye" cx="56" cy="84" rx="4" ry="5.5"/><ellipse class="eye" cx="84" cy="84" rx="4" ry="5.5"/><path class="face" d="M62 96q8 7 16 0"/><circle cx="46" cy="94" r="5" fill="#fffaf4"/><circle cx="94" cy="94" r="5" fill="#fffaf4"/></g></svg>
+<span class="tag">Ready</span>
+<h3>Master resume</h3>
+<p>One page, Harvard style and ATS-friendly. Positions you for commercial real estate operations and lease administration roles.</p>
+<div class="row"><button class="btn solid" type="button" id="resDl">Download PDF</button><a class="btn" id="resOpen" href="Keonia-Guy-Resume.pdf" target="_blank" rel="noopener">Open in new tab</a></div>
+</article>
+
+<article class="card">
+<svg class="stk react" viewBox="0 0 140 120" role="img" aria-label="Winking envelope"><defs><rect id="evB" x="14" y="24" width="112" height="78" rx="12" fill="#BCD0B6"/></defs><g style="animation:wig 3s ease-in-out infinite"><use href="#evB" class="ol"/><use href="#evB" class="ln"/><path d="M16 30l54 40 54-40" fill="none" stroke="#831B4D" stroke-width="3" stroke-linejoin="round"/><ellipse class="eye" cx="54" cy="80" rx="4" ry="5.5"/><path class="face" d="M80 80h10"/><path class="face" d="M60 90q10 7 20 0"/></g></svg>
+<span class="tag">Ready to customize</span>
+<h3>Cover letter</h3>
+<p>Replace the bracketed parts for each job, especially the line that ties your experience to that posting.</p>
+<div class="letter" id="letter" tabindex="0" aria-label="Cover letter preview"></div>
+<div class="row"><button class="btn solid" type="button" id="clDl">Download .txt</button><button class="btn" type="button" id="clCp">Copy text</button></div>
+</article>
+
+<article class="card">
+<svg class="stk react" viewBox="0 0 140 120" role="img" aria-label="Dancing laptop"><defs><rect id="lap2" x="30" y="16" width="80" height="60" rx="9" fill="#A8C8DF"/><path id="lapK2" d="M18 80h104l8 18H10z" fill="#F5DD8C"/></defs><g style="animation:wig 2s ease-in-out infinite"><use href="#lap2" class="ol"/><use href="#lapK2" class="ol"/><use href="#lap2" class="ln"/><use href="#lapK2" class="ln"/><ellipse class="eye" cx="58" cy="42" rx="4" ry="5.5"/><ellipse class="eye" cx="82" cy="42" rx="4" ry="5.5"/><path class="face" d="M62 54q8 7 16 0"/></g></svg>
+<span class="tag">Recommendations</span>
+<h3>LinkedIn optimization</h3>
+<ul>
+<li><b>Headline:</b> Property &amp; Lease Administration | Commercial Real Estate Operations | AR &amp; Billing Support</li>
+<li><b>About:</b> Two or three sentences that mirror your resume summary: 500+ tenants, 100+ properties, about 100 installs a week.</li>
+<li><b>Experience:</b> Copy your resume bullets for Brennan and Tuff Shed so recruiters see the same story everywhere.</li>
+<li><b>Skills:</b> Add Lease Administration, Property Management, Accounts Receivable, COI Compliance, MRI Software, AvidXchange and Scheduling.</li>
+<li><b>Open to Work:</b> Turn it on for recruiters only and list the job titles below.</li>
+<li><b>Custom URL:</b> Shorten yours to something like linkedin.com/in/keonia-guy, if available.</li>
+</ul>
+<div class="row"><a class="btn" href="https://www.linkedin.com/in/keonia-guy-bb09b5233" target="_blank" rel="noopener">Open your profile</a></div>
+</article>
+
+<article class="card">
+<svg class="stk" viewBox="0 0 120 120" aria-hidden="true"><path style="animation:float 4s ease-in-out infinite" d="M60 8l14 36 38 3-29 24 10 37-33-21-33 21 10-37L8 47l38-3z" fill="#F5DD8C" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round"/><path d="M60 8l14 36 38 3-29 24 10 37-33-21-33 21 10-37L8 47l38-3z" fill="none" stroke="#831B4D" stroke-width="3" stroke-linejoin="round" style="animation:float 4s ease-in-out infinite"/></svg>
+<span class="tag">Copy and search</span>
+<h3>Job search keywords</h3>
+<p><b>Titles to search:</b></p>
+<div class="chips" id="titles"></div>
+<p><b>Skills keywords for applications:</b></p>
+<div class="chips" id="kws"></div>
+<div class="row"><button class="btn" type="button" id="kwCp">Copy all keywords</button></div>
+</article>
+
+<article class="card">
+<svg class="stk" viewBox="0 0 120 120" aria-hidden="true"><path style="animation:beat 1.6s ease-in-out infinite" d="M60 104C4 66 18 14 60 38c42-24 56 28 0 66z" fill="#E8B4C5" stroke="#fff" stroke-width="9" paint-order="stroke"/><path style="animation:beat 1.6s ease-in-out infinite" d="M60 104C4 66 18 14 60 38c42-24 56 28 0 66z" fill="none" stroke="#831B4D" stroke-width="3"/></svg>
+<span class="tag">Strategy</span>
+<h3>Application strategy</h3>
+<ul>
+<li>Lead with commercial real estate roles; use project coordination roles as your backup lane.</li>
+<li>Apply to high-priority jobs first, ideally within a few days of a posting going up.</li>
+<li>For each job, move the two or three skills that match the posting closer to the top of your resume.</li>
+<li>Check the salary before applying; many scheduling roles pay $20–28 an hour.</li>
+<li>Follow up 7–10 days after applying, and practice basic Excel before interviews. Many lease roles test it.</li>
+</ul>
+</article>
+</div></div></section>
+
+<style>
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:32px}
+.day{background:var(--w);border:2.5px solid var(--r);border-radius:28px;padding:20px}
+.day h3{font-size:22px;display:flex;align-items:baseline;gap:10px}.day h3 span{font-family:var(--script);font-weight:400;font-size:36px}
+.day ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.day label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 6px;border-radius:12px;cursor:pointer;font-size:15px}
+.day label:hover{background:var(--bg)}.day input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--r)}
+.day input:checked+span{text-decoration:line-through;opacity:.65}
+.day:nth-child(4n+1){border-color:var(--r);box-shadow:5px 6px 0 var(--p)}.day:nth-child(4n+2){box-shadow:5px 6px 0 var(--b)}.day:nth-child(4n+3){box-shadow:5px 6px 0 var(--y)}.day:nth-child(4n){box-shadow:5px 6px 0 var(--s)}
+</style>
+<section class="band" id="plan" style="background:var(--w);border-block:2px solid var(--r)"><div class="wrap">
+<h2>Your seven-day <em>game plan</em></h2>
+<p class="lede" id="planTxt">Small steps, every day. Check them off as you go.</p>
+<div class="prog" style="margin-top:18px"><div class="big" id="planN" style="font-size:clamp(40px,6vw,64px)">0</div><div><p style="margin:0 0 8px;font-weight:600" id="planOf">tasks done</p><div class="bar" role="progressbar" aria-label="Game plan progress" aria-valuemin="0" id="planBar"><i style="background:var(--s)"></i></div></div></div>
+<div class="days" id="days"></div>
+</div></section>
+
+<style>
+.note{max-width:820px;margin:0 auto;background:#fffdf8;border-radius:8px;padding:clamp(28px,5vw,56px);box-shadow:0 2px 0 #e8dccf,6px 10px 0 rgba(131,27,77,.12);transform:rotate(-.6deg);background-image:repeating-linear-gradient(transparent 0 39px,#eedfe5 39px 40px);position:relative}
+.note h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.note p{font-family:var(--hand);font-size:clamp(23px,2.6vw,28px);line-height:40px;margin:0 0 40px}
+.sig{display:flex;align-items:center;gap:12px;font-family:var(--hand);font-size:clamp(28px,3.4vw,38px);font-weight:700}
+.sig svg{width:40px;animation:beat 1.4s ease-in-out infinite}
+.tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;background:rgba(245,221,140,.85);transform:translateX(-50%) rotate(-3deg)}
+footer{text-align:center;padding:28px 16px 40px;font-size:14px}
+</style>
+<section class="band" id="note" style="background:var(--p)">
+<div class="note"><div class="tape" aria-hidden="true"></div>
+<h2>A note from <em>Wesline</em></h2>
+<p>Kia, I want you to remember that starting a new chapter doesn’t mean starting from scratch. Everything you’ve learned and accomplished throughout your career has value. My goal with this package is to help you recognize that value and pursue opportunities that reflect it. Don’t count yourself out before giving yourself a chance.</p>
+<p style="margin-bottom:16px">I’m rooting for you!</p>
+<div class="sig">— Wesline <svg viewBox="0 0 40 40" role="img" aria-label="Heart"><path d="M20 36C-6 18 6 0 20 12 34 0 46 18 20 36z" fill="#831B4D" stroke="#fff" stroke-width="3"/></svg></div>
+</div></section>
+<footer>Made for Keonia “Kia” Guy · Your saved jobs, notes and checklists stay in this browser on this device.</footer>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw;text-align:center"></div>
+<div id="confetti" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden"></div>
+
+<script>
+{
+const RESUME_SRC = "Keonia-Guy-Resume.pdf";
+const STAGES = ["To apply","Applied","Interview scheduled","Offer received","Not selected"];
+const JOBS = [
+{id:"av1",co:"Avison Young",title:"Lease Administrator I",pay:"$47K–$65K + bonus eligibility",src:"Published by employer",min:47,max:65,loc:"Chicago, IL (also other U.S. offices)",arr:["Unconfirmed"],arrTxt:"Arrangement not stated",cat:"Lease Administration",tag:"High priority",why:"Lease data, tenant charges and AR support with accounting are the same work you did for 500+ tenants at Brennan. Entry-level, and asks for 1–3 years.",gap:"Expect an Excel check on percentages and rent escalations. Lease abstraction may be new to you.",url:"https://us-avisonyoung.icims.com/jobs/5895/lease-administrator-i/job",direct:true},
+{id:"av2",co:"Avison Young",title:"Lease Administrator (Lease Administration Associate)",pay:"$50K–$65K + bonus eligibility",src:"Published by employer",min:50,max:65,loc:"Chicago, IL (also other U.S. offices)",arr:["Unconfirmed"],arrTxt:"Arrangement not stated",cat:"Lease Administration",tag:"High priority",why:"They prefer MRI experience, which you have, plus rent billing support and collections work with accounting.",gap:"Prefers 2–3 years of related experience; you have about a year in dedicated lease work plus strong operations experience.",url:"https://us-avisonyoung.icims.com/jobs/5660/lease-administrator/job",direct:true},
+{id:"mon",co:"Mon Ami Real Estate",title:"Property Management Coordinator",pay:"$60K–$70K",src:"Employer-provided range, listed on Glassdoor",min:60,max:70,loc:"Chicago, IL",arr:["On-site"],arrTxt:"In office",cat:"CRE & Property Operations",tag:"High priority",why:"A retail and industrial real estate investor-operator, much like Brennan’s industrial portfolio, and the range starts at your target.",gap:"Daily commute into Chicago, and a valid driver’s license is required.",url:"https://www.glassdoor.com/Job/chicago-il-real-estate-coordinator-jobs-SRCH_IL.0,10_IC1128808_KO11,34.htm",direct:false},
+{id:"gol",co:"Golub & Company",title:"Tenant Services Coordinator",pay:"$60K–$64K",src:"Employer range, listed on Indeed",min:60,max:64,loc:"30 N LaSalle St, Chicago, IL",arr:["On-site"],arrTxt:"On site",cat:"CRE & Property Operations",tag:"Strong match",why:"Tenant onboarding, tenant communication and accurate records are what you handled across Brennan’s portfolio.",gap:"An office-tower role that is more customer-facing, with a downtown commute.",url:"https://indeed.com/m/jobs?l=Chicago%2CIL&q=Real+Estate+Coordinator",direct:false},
+{id:"bgs",co:"BGSF (recruiter for an industrial property owner)",title:"Property Administrator",pay:"$60K–$65K + 10% bonus",src:"Listed by a recruiting firm",min:60,max:65,loc:"Rosemont, IL",arr:["Unconfirmed"],arrTxt:"Direct hire; arrangement not stated",cat:"CRE & Property Operations",tag:"Strong match",why:"An industrial portfolio in the same market as Brennan, supporting a property management team the way you did.",gap:"The employer isn’t named, and the link recently showed a “job has been filled” notice. Check before applying.",url:"https://jobs.bgsf.com/JobBoard/JobDetails/438172/property-administrator",direct:true},
+{id:"rig",co:"Rightsize Facility",title:"Project Coordinator",pay:"$50K–$70K",src:"Listed on a job board; source not confirmed",min:50,max:70,loc:"Naperville, IL",arr:["Hybrid"],arrTxt:"Hybrid",cat:"Project Coordination",tag:"Strong match",why:"Work orders, scheduling and installation coordination like at Tuff Shed, close to home.",gap:"Mentions ERP systems such as NetSuite, and the low end of the range is under your target.",url:"https://www.jobleads.com/us/job/project-coordinator--naperville--e2142c6dcb1c07cb2e5616f255cb75f3f",direct:true},
+{id:"cre",co:"Cresa",title:"Senior Lease Administrator",pay:"$60K–$70K",src:"Published by employer",min:60,max:70,loc:"Chicago, IL",arr:["Remote"],arrTxt:"Remote",cat:"Lease Administration",tag:"Stretch",why:"Lease data and records upkeep are core to the role, and it’s remote at your target pay.",gap:"Senior title; expects independent lease abstraction and quality-control reviews.",url:"https://careers.jobscore.com/careers/cresa/jobs/senior-lease-administrator-dfVyaluSPnfll-ab2lXf4O",direct:true},
+{id:"lin",co:"Lincoln Property Company",title:"Lease Administrator",pay:"Not published",src:"No salary in the listing",min:null,max:null,loc:"Unclear: listed as remote, but the description says in office",arr:["Unconfirmed"],arrTxt:"Unconfirmed",cat:"Lease Administration",tag:"Strong match",why:"Asks for MRI or similar software plus database and tracker upkeep, which matches your Brennan systems work.",gap:"Location is unclear, and healthcare lease experience is preferred.",url:"https://job-boards.greenhouse.io/lpc/jobs/5166331007",direct:true},
+{id:"cus",co:"Cushman & Wakefield",title:"Sr. Transaction Coordinator",pay:"$55,250–$65,000",src:"Employer range, listed on Indeed",min:55.25,max:65,loc:"Chicago, IL",arr:["Remote","Hybrid"],arrTxt:"Remote or hybrid",cat:"CRE & Property Operations",tag:"Stretch",why:"Coordinating real estate work across a client’s portfolio uses your cross-team CRE experience.",gap:"Requires an Illinois real estate salesperson license.",url:"https://www.indeed.com/q-Real-Estate-Transaction-Coordinator-l-Illinois-jobs.html",direct:false},
+{id:"asa",co:"Door Systems (ASSA ABLOY)",title:"Field Service Coordinator/Dispatcher",pay:"Not published",src:"Third-party estimate (Salary.com): $55.9K–$71.8K",min:null,max:null,loc:"Naperville, IL",arr:["On-site"],arrTxt:"On site",cat:"Project Coordination",tag:"Strong match",why:"Dispatching crews and adjusting schedules on the fly, like your 100 installs a week at Tuff Shed, near home.",gap:"Posted in spring 2026 and may be closed; commercial door knowledge is a plus.",url:"https://www.tealhq.com/job/field-service-coordinator-dispatcher_7ea1a74244a288d404046d8b6c534883e20fc",direct:true}
+];
+const PATHS = [
+{t:"Commercial Real Estate & Property Operations",s:"Your strongest lane, built on your most recent role.",why:"You supported 500+ tenants and 100+ commercial properties while working with property management, asset management, accounting, legal and leasing.",titles:["Property Administrator","Property Management Coordinator","Tenant Services Coordinator","Real Estate Operations Coordinator"],skills:["Tenant onboarding and offboarding","Vendor and utility records","COI compliance","MRI"]},
+{t:"Lease Administration",s:"A direct match for the lease work you did every month.",why:"You entered 10–15 leases a month and handled the tenant charges, billbacks and records that lease teams run on.",titles:["Lease Administrator","Lease Administration Associate","Lease Analyst (next step)"],skills:["Lease data entry","Tenant billbacks","AR support","Records accuracy"]},
+{t:"Business Operations",s:"Where your cross-team coordination shines.",why:"You kept six departments working from the same information, trained four coordinators and cleared a two-year utility backlog.",titles:["Operations Coordinator","Business Operations Coordinator","Business Operations Specialist (growth step)"],skills:["Cross-functional coordination","Process follow-through","Training","Problem-solving"]},
+{t:"Project Coordination",s:"Your Tuff Shed scheduling at scale.",why:"You scheduled about 100 installations a week across five states, built crew schedules and created work orders with engineering and production.",titles:["Project Coordinator","Installation Coordinator","Field Service Coordinator"],skills:["Scheduling","Crew and resource allocation","Work orders","Customer communication"]},
+{t:"Financial Operations",s:"A growth path that builds on your billing work.",why:"You processed invoices, billbacks, AR submissions and GL reclassifications, and worked with AvidXchange and AP on utility accounts.",titles:["Real Estate AR Specialist","Billing Coordinator","Financial Operations Specialist (growth step: stronger Excel)"],skills:["Invoice processing","Accounts receivable","GL reclassifications","AvidXchange"]}
+];
+const TITLES=["Lease Administrator","Lease Administration Associate","Property Administrator","Commercial Property Administrator","Property Management Coordinator","Tenant Services Coordinator","Real Estate Operations Coordinator","Installation Project Coordinator"];
+const KWS=["Lease administration","Tenant onboarding","COI compliance","Accounts receivable","Tenant billbacks","Invoice processing","GL reclassifications","Rent rolls","Due diligence","Vendor management","Utility transfers","MRI","AvidXchange","Scheduling","Work orders","Cross-functional coordination"];
+const PLAN=[
+["Refresh LinkedIn","Update your LinkedIn headline and About section to match your resume","Add your Brennan and Tuff Shed bullets to LinkedIn","Turn on Open to Work for recruiters only"],
+["Priority applications","Apply to Avison Young: Lease Administrator I","Apply to Avison Young: Lease Administrator","Customize your cover letter for each one"],
+["Widen the net","Apply to Mon Ami Real Estate and Golub & Company","Set job alerts for your search titles within 30 miles of Naperville, plus remote"],
+["Recruiter outreach","Connect with 5 recruiters at commercial real estate firms on LinkedIn","Send a short note to two former Brennan or Tuff Shed colleagues"],
+["Excel practice","Spend one hour on Excel basics: percentages, SUM and simple lookups","Apply to one more strong-match role"],
+["Follow up","Follow up on your Day 2 applications by email or LinkedIn","Update every status and follow-up date in your tracker"],
+["Interview prep","Practice “Tell me about yourself” out loud","Prepare your utility backlog story and a short, accurate answer about your layoff","Write three questions to ask each employer"]
+];
+const LETTER=`Keonia Guy
+Naperville, IL | 901-503-1376 | keoniaguy80@gmail.com
+
+[Date]
+
+[Hiring Manager Name or "Hiring Team"]
+[Company Name]
+
+Dear [Hiring Manager Name],
+
+I'm applying for the [Job Title] role at [Company Name]. At Brennan Investment Group, I supported more than 500 tenants across 100+ commercial properties in three states, and I'm looking to bring that experience to a team like yours.
+
+At Brennan, I worked between Property Management, Asset Management, Accounting, Legal, Leasing and Operations. I entered 10 to 15 leases a month and coordinated tenant onboarding and offboarding, utility transfers and certificate of insurance compliance. I also processed invoices, tenant billbacks, AR submissions and GL reclassifications, and kept lease, tenant and vendor records accurate in MRI and related systems. When I was given a backlog of utility accounts dating back two years, I worked with AvidXchange and our AP team to reinstate service and set up bill tracking across our properties.
+
+Before Brennan, I was the Lead Scheduling Coordinator at Tuff Shed. I scheduled about 100 installations a week, sometimes more than 40 in a day, for contractor crews in five states. That role taught me to keep many moving parts on track, work through last-minute changes and keep customers informed. I also onboarded and trained four new scheduling coordinators.
+
+[Optional, one or two sentences tied to the posting: name a duty from the job description and how your experience matches it.]
+
+I'd welcome the chance to talk about how I can support [Company Name]'s [team or portfolio]. Thank you for your time and consideration.
+
+Sincerely,
+Keonia Guy`;
+
+const KEY="kia-dashboard-v1";
+let S={jobs:{},plan:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);if(v&&typeof v==="object")S={jobs:v.jobs||{},plan:v.plan||{}}}}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const js=id=>S.jobs[id]||(S.jobs[id]={saved:false,status:"To apply",notes:"",follow:""});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2600)};
+
+$("pathList").innerHTML=PATHS.map(p=>`<details class="path"><summary><h3>${p.t}</h3><p>${p.s}</p><span class="tog">Why it fits</span></summary><div class="more"><h4>Why your experience is relevant</h4><p style="margin:0">${p.why}</p><h4>Job titles to look for</h4><ul>${p.titles.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Transferable skills</h4><ul>${p.skills.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+
+const cats=[...new Set(JOBS.map(j=>j.cat))];
+$("fCat").innerHTML+=cats.map(c=>`<option>${c}</option>`).join("");
+$("fSt").innerHTML+=STAGES.map(c=>`<option>${c}</option>`).join("");
+const tagCls={"High priority":"hp","Strong match":"sm","Stretch":"st"};
+const stOpts=sel=>STAGES.map(s=>`<option${s===sel?" selected":""}>${s}</option>`).join("");
+
+function pass(j){
+  const st=js(j.id),p=$("fPay").value,c=$("fCat").value,a=$("fArr").value,s=$("fSt").value;
+  if(p==="reach"&&!(j.max>=60))return false;
+  if(p==="start"&&!(j.min>=60))return false;
+  if(p==="none"&&j.min!==null)return false;
+  if(c&&j.cat!==c)return false;
+  if(a&&!j.arr.includes(a))return false;
+  if(s&&st.status!==s)return false;
+  if($("fSaved").checked&&!st.saved)return false;
+  return true;
+}
+function renderJobs(){
+  const list=JOBS.filter(pass);
+  $("count").textContent=`Showing ${list.length} of ${JOBS.length} jobs`;
+  $("jobList").innerHTML=list.length?list.map(j=>{const st=js(j.id);return `<article class="job" data-id="${j.id}">
+<div class="pills"><span class="pill ${tagCls[j.tag]}">${j.tag}</span><span class="pill">${j.arrTxt}</span><span class="pill" style="background:var(--p)">${j.cat}</span></div>
+<div><div class="co">${esc(j.co)}</div><h3>${esc(j.title)}</h3></div>
+<div class="pay"><b>${esc(j.pay)}</b><small>${j.min!==null?"Advertised range, not guaranteed · ":""}${esc(j.src)}</small></div>
+<p><b>Location:</b> ${esc(j.loc)}</p>
+<p><b>Why it fits you:</b> ${esc(j.why)}</p>
+<p class="gap"><b>Worth knowing:</b> ${esc(j.gap)}</p>
+<div class="acts"><a class="btn solid" href="${j.url}" target="_blank" rel="noopener">${j.direct?"Apply now":"Apply now (view listing)"}<span class="sr"> for ${esc(j.title)} at ${esc(j.co)}, opens in a new tab</span></a>
+<button class="btn save" type="button" aria-pressed="${st.saved}" data-act="save">${st.saved?"♥ Saved":"♡ Save job"}<span class="sr"> ${esc(j.title)}</span></button></div>
+<label for="st-${j.id}">Application status</label><select id="st-${j.id}" data-act="status">${stOpts(st.status)}</select>
+<label for="nt-${j.id}">My notes</label><textarea id="nt-${j.id}" data-act="notes" placeholder="Contacts, dates, questions…">${esc(st.notes)}</textarea>
+</article>`}).join(""):`<div class="empty">No jobs match these filters yet. <button class="btn" type="button" data-act="reset">Clear filters</button></div>`;
+}
+function renderBoard(){
+  const sent=JOBS.filter(j=>js(j.id).status!=="To apply").length;
+  $("sentN").textContent=sent;$("sentTxt").textContent=`application${sent===1?"":"s"} sent out of ${JOBS.length} jobs · ${JOBS.filter(j=>js(j.id).saved).length} saved`;
+  $("bar").firstElementChild.style.width=(sent/JOBS.length*100)+"%";$("bar").setAttribute("aria-valuenow",sent);
+  $("board").innerHTML=STAGES.map(s=>{const js2=JOBS.filter(j=>js(j.id).status===s);return `<div class="col"><h3>${s}<span>${js2.length}</span></h3>${js2.map(j=>`<div class="tk" data-id="${j.id}"><b>${esc(j.title)}</b>${esc(j.co)}
+<label for="tst-${j.id}">Status</label><select id="tst-${j.id}" data-act="status">${stOpts(s)}</select>
+${s==="To apply"?"":`<label for="fu-${j.id}">Follow-up date</label><input type="date" id="fu-${j.id}" data-act="follow" value="${esc(js(j.id).follow)}">`}</div>`).join("")}</div>`}).join("");
+}
+function confetti(){
+  if(reduce){toast("Applied! Nice work, Kia.");return}
+  const box=$("confetti"),cols=["#831B4D","#E8B4C5","#A8C8DF","#F5DD8C","#BCD0B6"];
+  for(let i=0;i<70;i++){const d=document.createElement("i");const x=Math.random()*100,r=Math.random()*360;
+    d.style.cssText=`position:absolute;left:${x}vw;top:-20px;width:${8+Math.random()*8}px;height:${10+Math.random()*10}px;background:${cols[i%5]};border-radius:${i%3?"2px":"50%"};transform:rotate(${r}deg)`;
+    box.append(d);d.animate([{transform:`translate(0,0) rotate(${r}deg)`},{transform:`translate(${(Math.random()-.5)*30}vw,105vh) rotate(${r+540}deg)`}],{duration:1800+Math.random()*1400,easing:"cubic-bezier(.2,.6,.4,1)"}).onfinish=()=>d.remove()}
+  toast("Applied! Nice work, Kia.");
+}
+function onAct(e){
+  const el=e.target.closest("[data-act]");if(!el)return;const act=el.dataset.act;
+  if(act==="reset"){reset();return}
+  const id=el.closest("[data-id]")?.dataset.id;if(!id)return;const st=js(id);
+  if(act==="save"&&e.type==="click"){st.saved=!st.saved;persist();if($("fSaved").checked)renderJobs();else{el.setAttribute("aria-pressed",st.saved);el.firstChild.textContent=st.saved?"♥ Saved":"♡ Save job"}renderBoard();toast(st.saved?"Saved to your list":"Removed from saved")}
+  if(act==="status"&&e.type==="change"){const old=st.status;st.status=el.value;persist();if(old!=="Applied"&&el.value==="Applied")confetti();renderBoard();
+    const cs=$("st-"+id);if(cs&&cs!==el)cs.value=el.value;if($("fSt").value)renderJobs();
+    if(el.id.startsWith("tst-"))document.getElementById("tst-"+id)?.focus()}
+  if(act==="notes"&&e.type==="input"){st.notes=el.value;persist()}
+  if(act==="follow"&&e.type==="change"){st.follow=el.value;persist()}
+}
+["click","change","input"].forEach(t=>{$("jobList").addEventListener(t,onAct);$("board").addEventListener(t,onAct)});
+["fPay","fCat","fArr","fSt","fSaved"].forEach(id=>$(id).addEventListener("change",renderJobs));
+function reset(){["fPay","fCat","fArr","fSt"].forEach(id=>$(id).value="");$("fSaved").checked=false;renderJobs()}
+$("fReset").addEventListener("click",reset);
+
+async function copy(text,what){try{await navigator.clipboard.writeText(text);toast(what+" copied")}catch(e){toast("Copy didn’t work here; select the text and copy it instead")}}
+let dlP=null;const dlNS=()=>{if(!window.claude||!window.claude.use)return Promise.resolve(null);if(!dlP)dlP=Promise.race([window.claude.use("downloads").catch(()=>null),new Promise(r=>setTimeout(()=>r(null),5000))]);return dlP};
+async function save(name,data,mime){
+  const d=await dlNS();
+  if(d){try{await d.save({filename:name,data});toast("Saved "+name);return}catch(e){if(e&&e.code==="declined"){toast("Download canceled");return}if(e&&e.code==="rate_limited"){toast("One moment, then try again");return}}}
+  try{const blob=data instanceof Blob?data:new Blob([data],{type:mime});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Downloading "+name)}catch(e){toast("Downloads aren’t available here; use Copy instead")}
+}
+const csvCell=v=>{const s=String(v??"");return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+const csv=()=>[["Company","Job title","Advertised pay","Pay source","Location","Work arrangement","Priority","Status","Saved","Follow-up date","Notes","Link"],...JOBS.map(j=>{const s=js(j.id);return [j.co,j.title,j.pay,j.src,j.loc,j.arrTxt,j.tag,s.status,s.saved?"Yes":"No",s.follow,s.notes,j.url]})].map(r=>r.map(csvCell).join(",")).join("\r\n");
+$("csvDl").addEventListener("click",()=>save("Kia-application-tracker.csv",csv(),"text/csv"));
+$("csvCp").addEventListener("click",()=>copy(csv(),"Tracker CSV"));
+$("letter").textContent=LETTER;
+$("clDl").addEventListener("click",()=>save("Keonia-Guy-Cover-Letter.txt",LETTER,"text/plain"));
+$("clCp").addEventListener("click",()=>copy(LETTER,"Cover letter"));
+$("resDl").addEventListener("click",async()=>{try{const r=await fetch(RESUME_SRC);if(!r.ok)throw 0;await save("Keonia-Guy-Resume.pdf",await r.blob(),"application/pdf")}catch(e){toast("Use “Open in new tab” to get the PDF")}});
+$("resOpen").href=RESUME_SRC;
+$("titles").innerHTML=TITLES.map(t=>`<span>${t}</span>`).join("");
+$("kws").innerHTML=KWS.map(t=>`<span>${t}</span>`).join("");
+$("kwCp").addEventListener("click",()=>copy("Job titles: "+TITLES.join(", ")+"\nKeywords: "+KWS.join(", "),"Keywords"));
+
+const total=PLAN.reduce((n,d)=>n+d.length-1,0);
+$("days").innerHTML=PLAN.map((d,i)=>`<div class="day"><h3><span>Day ${i+1}</span>${d[0]}</h3><ul>${d.slice(1).map((t,k)=>`<li><label for="p${i}-${k}"><input type="checkbox" id="p${i}-${k}"${S.plan[`p${i}-${k}`]?" checked":""}><span>${t}</span></label></li>`).join("")}</ul></div>`).join("");
+function planProg(){const n=Object.values(S.plan).filter(Boolean).length;$("planN").textContent=n;$("planOf").textContent=`of ${total} tasks done${n===total?" · You did it!":""}`;$("planBar").firstElementChild.style.width=(n/total*100)+"%";$("planBar").setAttribute("aria-valuemax",total);$("planBar").setAttribute("aria-valuenow",n)}
+$("days").addEventListener("change",e=>{if(e.target.type!=="checkbox")return;S.plan[e.target.id]=e.target.checked;persist();planProg()});
+
+document.querySelectorAll(".react").forEach(el=>{el.setAttribute("tabindex","0");const pop=()=>{el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),600)};el.addEventListener("click",pop);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pop()}})});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll("section .wrap,.note").forEach(el=>io.observe(el));
+
+renderJobs();renderBoard();planProg();
+setTimeout(dlNS,1500);
+}
+</script>
+</body>
+</html>

@@ -164,7 +164,7 @@ nav .wrap{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
 </style>
 <section class="band" id="paths"><div class="wrap">
 <h2>Your career <em>possibilities</em></h2>
-<p class="lede">Five directions your experience already supports. Commercial real estate and lease administration are your strongest paths to $60K+. Tap a card to see why.</p>
+<p class="lede">Five directions your experience already supports, with the pay advertised on your job board. Commercial real estate and lease administration are your strongest paths to $60K+. Tap a card to see why.</p>
 <div class="paths" id="pathList"></div>
 <h3 style="font-size:clamp(26px,3.4vw,36px);margin-top:44px">How three hiring audiences <em style="font-family:var(--script);font-style:normal;font-weight:400;font-size:1.25em">read you</em></h3>
 <div class="lens">
@@ -307,8 +307,19 @@ select,input[type=date]{min-height:44px;font-size:16px;border:2px solid var(--r)
 
 <section class="band" id="interview" style="background:var(--p);border-block:2px solid var(--r)"><div class="wrap">
 <h2>Interview <em>prep</em></h2>
-<p class="lede">Sample answers in your voice, built only from your resume. Say them out loud, cut each to about a minute and a half, and swap in your own words anywhere they don’t sound like you.</p>
+<p class="lede">Sample answers in your voice, built only from your resume, plus salary negotiation tips. Say them out loud, cut each to about a minute and a half, and swap in your own words anywhere they don’t sound like you.</p>
 <div class="qa" id="qa"></div>
+<div class="ask" id="negotiate"><h3 style="font-size:24px">Salary negotiation</h3>
+<p style="margin:8px 0 0">Your goal is $60K+. Several roles on your board advertise ranges that start at or reach that number, so it’s a reasonable ask.</p>
+<ul>
+<li><b>Know your numbers before the call.</b> Your floor is $60K. Write down the posted range for that job and where you fit in it.</li>
+<li><b>If they ask for your expectations early:</b> “Based on the posted range and my experience supporting 500+ tenants and 100+ properties, I’m targeting $60,000 to $65,000. I’m flexible for the right role.”</li>
+<li><b>If they ask what you made before,</b> you can steer to what you’re looking for now: “I’m focused on roles in the $60K+ range that match this level of responsibility.” In Illinois, employers aren’t allowed to ask about your pay history.</li>
+<li><b>When an offer comes,</b> thank them and ask for a day to review it. You don’t have to answer on the spot.</li>
+<li><b>Counter once, politely, with a reason:</b> “Thank you, I’m excited about this. Given my lease and AR experience and MRI background, would you be able to do $62,000?”</li>
+<li><b>Look at the whole offer:</b> bonus (Avison Young and BGSF mention bonuses), remote or hybrid days, PTO, health insurance and commute costs.</li>
+<li><b>Get the final offer in writing</b> before you give notice anywhere or turn down other interviews.</li>
+</ul></div>
 <div class="ask"><h3 style="font-size:24px">Questions to ask them</h3><ul>
 <li>What does a typical week look like, and how many properties or leases would I support?</li>
 <li>Which systems does the team use for leases, AR and COIs?</li>
@@ -436,11 +447,11 @@ const JOBS = [
 {id:"asa",co:"Door Systems (ASSA ABLOY)",title:"Field Service Coordinator/Dispatcher",pay:"Not published",src:"Third-party estimate (Salary.com): $55.9K–$71.8K",min:null,max:null,loc:"Naperville, IL",arr:["On-site"],arrTxt:"On site",cat:"Project Coordination",tag:"Strong match",why:"Dispatching crews and adjusting schedules on the fly, like your 100 installs a week at Tuff Shed, near home.",gap:"Posted in spring 2026 and may be closed; commercial door knowledge is a plus.",url:"https://www.tealhq.com/job/field-service-coordinator-dispatcher_7ea1a74244a288d404046d8b6c534883e20fc",direct:true}
 ];
 const PATHS = [
-{t:"Commercial Real Estate & Property Operations",s:"Your strongest lane, built on your most recent role.",why:"You supported 500+ tenants and 100+ commercial properties while working with property management, asset management, accounting, legal and leasing.",titles:["Property Administrator","Property Management Coordinator","Tenant Services Coordinator","Real Estate Operations Coordinator"],skills:["Tenant onboarding and offboarding","Vendor and utility records","COI compliance","MRI"]},
-{t:"Lease Administration",s:"A direct match for the lease work you did every month.",why:"You entered 10–15 leases a month and handled the tenant charges, billbacks and records that lease teams run on.",titles:["Lease Administrator","Lease Administration Associate","Lease Analyst (next step)"],skills:["Lease data entry","Tenant billbacks","AR support","Records accuracy"]},
-{t:"Business Operations",s:"Where your cross-team coordination shines.",why:"You kept six departments working from the same information, trained four coordinators and cleared a two-year utility backlog.",titles:["Operations Coordinator","Business Operations Coordinator","Business Operations Specialist (growth step)"],skills:["Cross-functional coordination","Process follow-through","Training","Problem-solving"]},
-{t:"Project Coordination",s:"Your Tuff Shed scheduling at scale.",why:"You scheduled about 100 installations a week across five states, built crew schedules and created work orders with engineering and production.",titles:["Project Coordinator","Installation Coordinator","Field Service Coordinator"],skills:["Scheduling","Crew and resource allocation","Work orders","Customer communication"]},
-{t:"Financial Operations",s:"A growth path that builds on your billing work.",why:"You processed invoices, billbacks, AR submissions and GL reclassifications, and worked with AvidXchange and AP on utility accounts.",titles:["Real Estate AR Specialist","Billing Coordinator","Financial Operations Specialist (growth step: stronger Excel)"],skills:["Invoice processing","Accounts receivable","GL reclassifications","AvidXchange"]}
+{t:"Commercial Real Estate & Property Operations",pay:"About $55K–$70K",payNote:"Advertised ranges on your job board: Mon Ami $60K–$70K, Golub $60K–$64K, BGSF $60K–$65K plus bonus, Cushman & Wakefield $55K–$65K.",s:"Your strongest lane, built on your most recent role.",why:"You supported 500+ tenants and 100+ commercial properties while working with property management, asset management, accounting, legal and leasing.",titles:["Property Administrator","Property Management Coordinator","Tenant Services Coordinator","Real Estate Operations Coordinator"],skills:["Tenant onboarding and offboarding","Vendor and utility records","COI compliance","MRI"]},
+{t:"Lease Administration",pay:"About $47K–$70K",payNote:"Advertised ranges on your job board: Avison Young $47K–$65K and $50K–$65K plus bonus eligibility; Cresa (senior) $60K–$70K. The top of the range reaches $60K+.",s:"A direct match for the lease work you did every month.",why:"You entered 10–15 leases a month and handled the tenant charges, billbacks and records that lease teams run on.",titles:["Lease Administrator","Lease Administration Associate","Lease Analyst (next step)"],skills:["Lease data entry","Tenant billbacks","AR support","Records accuracy"]},
+{t:"Business Operations",pay:"Not on your job board yet",payNote:"None of your 10 openings are in this lane, so there are no advertised ranges to show. Check the pay on each posting you find.",s:"Where your cross-team coordination shines.",why:"You kept six departments working from the same information, trained four coordinators and cleared a two-year utility backlog.",titles:["Operations Coordinator","Business Operations Coordinator","Business Operations Specialist (growth step)"],skills:["Cross-functional coordination","Process follow-through","Training","Problem-solving"]},
+{t:"Project Coordination",pay:"About $50K–$70K",payNote:"Rightsize Facility advertises $50K–$70K. Door Systems doesn’t publish pay; Salary.com estimates $55.9K–$71.8K, which is an estimate, not an offer.",s:"Your Tuff Shed scheduling at scale.",why:"You scheduled about 100 installations a week across five states, built crew schedules and created work orders with engineering and production.",titles:["Project Coordinator","Installation Coordinator","Field Service Coordinator"],skills:["Scheduling","Crew and resource allocation","Work orders","Customer communication"]},
+{t:"Financial Operations",pay:"Not on your job board yet",payNote:"A growth path with no openings on your board, so there are no advertised ranges yet. Stronger Excel skills usually come first.",s:"A growth path that builds on your billing work.",why:"You processed invoices, billbacks, AR submissions and GL reclassifications, and worked with AvidXchange and AP on utility accounts.",titles:["Real Estate AR Specialist","Billing Coordinator","Financial Operations Specialist (growth step: stronger Excel)"],skills:["Invoice processing","Accounts receivable","GL reclassifications","AvidXchange"]}
 ];
 const TITLES=["Lease Administrator","Lease Administration Associate","Property Administrator","Commercial Property Administrator","Property Management Coordinator","Tenant Services Coordinator","Real Estate Operations Coordinator","Installation Project Coordinator"];
 const KWS=["Lease administration","Tenant onboarding","COI compliance","Accounts receivable","Tenant billbacks","Invoice processing","GL reclassifications","Rent rolls","Due diligence","Vendor management","Utility transfers","MRI","AvidXchange","Scheduling","Work orders","Cross-functional coordination"];
@@ -609,7 +620,7 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2600)};
 
-$("pathList").innerHTML=PATHS.map(p=>`<details class="path"><summary><h3>${p.t}</h3><p>${p.s}</p><span class="tog">Why it fits</span></summary><div class="more"><h4>Why your experience is relevant</h4><p style="margin:0">${p.why}</p><h4>Job titles to look for</h4><ul>${p.titles.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Transferable skills</h4><ul>${p.skills.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
+$("pathList").innerHTML=PATHS.map(p=>`<details class="path"><summary><h3>${p.t}</h3><p>${p.s}</p><span class="pp" style="display:block;margin-top:10px;font-family:var(--serif);font-weight:900;font-size:20px">${p.pay}</span><span class="tog">Why it fits</span></summary><div class="more"><h4>Salary potential</h4><p style="margin:0">${p.payNote} Advertised pay is not guaranteed.</p><h4>Why your experience is relevant</h4><p style="margin:0">${p.why}</p><h4>Job titles to look for</h4><ul>${p.titles.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Transferable skills</h4><ul>${p.skills.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`).join("");
 
 const cats=[...new Set(JOBS.map(j=>j.cat))];
 $("fCat").innerHTML+=cats.map(c=>`<option>${c}</option>`).join("");
